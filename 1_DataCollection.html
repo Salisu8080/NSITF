@@ -1,0 +1,1099 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Collection, Cleaning, and Basic Analysis</title>
+	<link rel="icon" href="./NSITF.png" type="image/png">
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+        }
+        .slide {
+            width: 90%;
+            max-width: 1000px;
+            min-height: 600px;
+            margin: 20px auto;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            padding: 40px;
+            display: none;
+            position: relative;
+        }
+        .slide.active {
+            display: block;
+        }
+        .slide-header {
+            background: #003366;
+            color: white;
+            padding: 20px;
+            margin: -40px -40px 30px -40px;
+            border-radius: 10px 10px 0 0;
+            text-align: center;
+        }
+        .slide-number {
+            position: absolute;
+            top: 10px;
+            right: 20px;
+            background: #FF6600;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+        }
+        h1 {
+            margin: 0;
+            font-size: 2.2em;
+            font-weight: bold;
+        }
+        h2 {
+            color: #003366;
+            border-bottom: 3px solid #009933;
+            padding-bottom: 10px;
+            margin-top: 30px;
+        }
+        h3 {
+            color: #FF6600;
+            margin-top: 25px;
+        }
+        .content {
+            font-size: 1.1em;
+            line-height: 1.6;
+        }
+        .highlight-box {
+            background: #f0f8ff;
+            border-left: 5px solid #009933;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        .warning-box {
+            background: #fff5f5;
+            border-left: 5px solid #FF6600;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        .two-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin: 20px 0;
+        }
+        .bullet-points {
+            list-style: none;
+            padding: 0;
+        }
+        .bullet-points li {
+            margin: 15px 0;
+            padding-left: 30px;
+            position: relative;
+        }
+        .bullet-points li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #009933;
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+        .navigation {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #003366;
+            padding: 10px 20px;
+            border-radius: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+        .nav-btn {
+            background: #009933;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            margin: 0 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        .nav-btn:hover {
+            background: #007722;
+        }
+        .nav-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+        .slide-counter {
+            color: white;
+            margin: 0 15px;
+        }
+        .large-text {
+            font-size: 1.3em;
+            text-align: center;
+            color: #003366;
+            font-weight: bold;
+            margin: 30px 0;
+        }
+        .icon {
+            font-size: 3em;
+            color: #009933;
+            text-align: center;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Slide 1: Title Slide -->
+<div class="slide active">
+    <div class="slide-number">1/20</div>
+    <div class="slide-header">
+        <h1>Data Collection, Cleaning, and Basic Analysis</h1>
+        <p style="font-size: 1.2em; margin-top: 20px;">Understanding the Foundation of Quality Actuarial Data</p>
+        <p style="font-size: 1.4em; margin-top: 15px;">Nigeria Social Insurance Trust Fund (NSITF) Training</p>
+    </div>
+    <div class="content">
+        <div class="large-text">Session Duration: 2 Hours</div>
+        <div class="two-column">
+            <div>
+                <h3>What We'll Learn Today:</h3>
+                <ul class="bullet-points">
+                    <li>Why data quality matters for NSITF</li>
+                    <li>Sources of actuarial data</li>
+                    <li>Common data problems</li>
+                    <li>Basic analysis concepts</li>
+                </ul>
+            </div>
+            <div>
+                <h3>Learning Objectives:</h3>
+                <ul class="bullet-points">
+                    <li>Recognize good vs. poor data</li>
+                    <li>Understand data collection basics</li>
+                    <li>Identify data quality issues</li>
+                    <li>Interpret simple statistics</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Slide 2: Why Data Quality Matters -->
+<div class="slide">
+    <div class="slide-number">2/20</div>
+    <div class="slide-header">
+        <h1>Why Data Quality Matters at NSITF</h1>
+    </div>
+    <div class="content">
+        <div class="icon">📊</div>
+        <h2>The Foundation of Everything We Do</h2>
+        <div class="two-column">
+            <div>
+                <h3>Good Data Leads To:</h3>
+                <ul class="bullet-points">
+                    <li>Accurate premium calculations</li>
+                    <li>Fair benefit payments</li>
+                    <li>Sound financial planning</li>
+                    <li>Reliable reports to government</li>
+                    <li>Trust from members and employers</li>
+                </ul>
+            </div>
+            <div>
+                <h3>Poor Data Results In:</h3>
+                <ul class="bullet-points">
+                    <li>Wrong premium amounts</li>
+                    <li>Overpayments or underpayments</li>
+                    <li>Poor investment decisions</li>
+                    <li>Regulatory problems</li>
+                    <li>Loss of credibility</li>
+                </ul>
+            </div>
+        </div>
+        <div class="highlight-box">
+            <strong>Remember:</strong> Every decision at NSITF starts with data. Quality data equals quality decisions.
+        </div>
+    </div>
+</div>
+
+<!-- Slide 3: Real-World Impact -->
+<div class="slide">
+    <div class="slide-number">3/20</div>
+    <div class="slide-header">
+        <h1>Real-World Impact of Data Quality</h1>
+    </div>
+    <div class="content">
+        <h2>Examples from NSITF Operations</h2>
+        
+        <div class="highlight-box">
+            <h3>Scenario 1: Contribution Calculation Error</h3>
+            <p><strong>Problem:</strong> Employer payroll data contained typing errors</p>
+            <p><strong>Impact:</strong> ₦50 million in incorrect premium calculations over 6 months</p>
+            <p><strong>Lesson:</strong> Small data errors can have big financial consequences</p>
+        </div>
+
+        <div class="highlight-box">
+            <h3>Scenario 2: Claims Processing Delay</h3>
+            <p><strong>Problem:</strong> Member records had incomplete contact information</p>
+            <p><strong>Impact:</strong> 30% increase in claims processing time</p>
+            <p><strong>Lesson:</strong> Complete data improves service delivery</p>
+        </div>
+
+        <div class="warning-box">
+            <h3>Key Takeaway</h3>
+            <p>Investing time in data quality saves money and improves service. Prevention is better than correction.</p>
+        </div>
+    </div>
+</div>
+
+<!-- Slide 4: Types of Data at NSITF -->
+<div class="slide">
+    <div class="slide-number">4/20</div>
+    <div class="slide-header">
+        <h1>Types of Data We Work With</h1>
+    </div>
+    <div class="content">
+        <h2>Four Main Categories</h2>
+        <div class="two-column">
+            <div>
+                <h3>🏢 Employer Data</h3>
+                <ul class="bullet-points">
+                    <li>Company registration details</li>
+                    <li>Industry classification</li>
+                    <li>Number of employees</li>
+                    <li>Monthly payroll amounts</li>
+                    <li>Contribution payment history</li>
+                </ul>
+
+                <h3>👥 Member Data</h3>
+                <ul class="bullet-points">
+                    <li>Personal information (names, addresses)</li>
+                    <li>Employment history</li>
+                    <li>Salary information</li>
+                    <li>Contribution records</li>
+                </ul>
+            </div>
+            <div>
+                <h3>🏥 Claims Data</h3>
+                <ul class="bullet-points">
+                    <li>Injury reports</li>
+                    <li>Medical assessments</li>
+                    <li>Benefit payment records</li>
+                    <li>Rehabilitation outcomes</li>
+                </ul>
+
+                <h3>💰 Financial Data</h3>
+                <ul class="bullet-points">
+                    <li>Investment performance</li>
+                    <li>Administrative costs</li>
+                    <li>Reserve calculations</li>
+                    <li>Economic indicators</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Slide 5: Data Sources -->
+<div class="slide">
+    <div class="slide-number">5/20</div>
+    <div class="slide-header">
+        <h1>Where Our Data Comes From</h1>
+    </div>
+    <div class="content">
+        <h2>Internal vs. External Sources</h2>
+        <div class="two-column">
+            <div>
+                <h3>🏠 Internal Sources</h3>
+                <ul class="bullet-points">
+                    <li><strong>Registration Forms:</strong> New member and employer applications</li>
+                    <li><strong>Payment Systems:</strong> Contribution collections and benefit payments</li>
+                    <li><strong>Claims Processing:</strong> Injury reports and medical assessments</li>
+                    <li><strong>Customer Service:</strong> Contact updates and inquiries</li>
+                    <li><strong>Field Offices:</strong> Local data collection and verification</li>
+                </ul>
+            </div>
+            <div>
+                <h3>🌐 External Sources</h3>
+                <ul class="bullet-points">
+                    <li><strong>Government Agencies:</strong> Population data, economic indicators</li>
+                    <li><strong>Banks:</strong> Payment confirmations and transfers</li>
+                    <li><strong>Medical Providers:</strong> Treatment costs and outcomes</li>
+                    <li><strong>Employers:</strong> Payroll reports and employee lists</li>
+                    <li><strong>Research Organizations:</strong> Industry trends and forecasts</li>
+                </ul>
+            </div>
+        </div>
+        <div class="highlight-box">
+            <strong>Challenge:</strong> Each source has different formats, timing, and quality levels. We need to harmonize all these inputs.
+        </div>
+    </div>
+</div>
+
+<!-- Slide 6: Data Collection Best Practices -->
+<div class="slide">
+    <div class="slide-number">6/20</div>
+    <div class="slide-header">
+        <h1>Data Collection Best Practices</h1>
+    </div>
+    <div class="content">
+        <h2>The PLAN Framework</h2>
+        
+        <div class="highlight-box">
+            <h3>P - PLAN Ahead</h3>
+            <ul class="bullet-points">
+                <li>Define exactly what information you need</li>
+                <li>Identify the best sources for each data type</li>
+                <li>Set quality standards before collection begins</li>
+            </ul>
+        </div>
+
+        <div class="highlight-box">
+            <h3>L - LOOK for Standards</h3>
+            <ul class="bullet-points">
+                <li>Use consistent formats (dates, names, numbers)</li>
+                <li>Create clear guidelines for data entry</li>
+                <li>Train staff on proper procedures</li>
+            </ul>
+        </div>
+
+        <div class="highlight-box">
+            <h3>A - AUDIT Regularly</h3>
+            <ul class="bullet-points">
+                <li>Check data quality at regular intervals</li>
+                <li>Compare data across different sources</li>
+                <li>Investigate unusual patterns or values</li>
+            </ul>
+        </div>
+
+        <div class="highlight-box">
+            <h3>N - NEVER Stop Improving</h3>
+            <ul class="bullet-points">
+                <li>Learn from past mistakes</li>
+                <li>Update procedures based on experience</li>
+                <li>Stay current with best practices</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<!-- Slide 7: Common Data Problems -->
+<div class="slide">
+    <div class="slide-number">7/20</div>
+    <div class="slide-header">
+        <h1>Common Data Problems We Face</h1>
+    </div>
+    <div class="content">
+        <h2>The "Dirty Data" Challenge</h2>
+        
+        <div class="two-column">
+            <div>
+                <h3>🕳️ Missing Information</h3>
+                <ul class="bullet-points">
+                    <li>Blank fields in forms</li>
+                    <li>Incomplete member records</li>
+                    <li>Missing contribution months</li>
+                    <li>Unreported changes</li>
+                </ul>
+
+                <h3>❌ Incorrect Data</h3>
+                <ul class="bullet-points">
+                    <li>Typing errors in names/amounts</li>
+                    <li>Wrong dates</li>
+                    <li>Impossible values (negative age)</li>
+                    <li>Outdated information</li>
+                </ul>
+            </div>
+            <div>
+                <h3>🔄 Inconsistent Formats</h3>
+                <ul class="bullet-points">
+                    <li>Different date formats (DD/MM vs MM/DD)</li>
+                    <li>Name variations (John vs. Jonathan)</li>
+                    <li>Different address formats</li>
+                    <li>Multiple ID numbers for same person</li>
+                </ul>
+
+                <h3>📋 Duplicate Records</h3>
+                <ul class="bullet-points">
+                    <li>Same member registered twice</li>
+                    <li>Multiple employer records</li>
+                    <li>Repeated contribution entries</li>
+                    <li>Conflicting information</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="warning-box">
+            <strong>Reality Check:</strong> Studies show that 15-25% of data in typical organizations has quality issues. NSITF aims to keep this below 5%.
+        </div>
+    </div>
+</div>
+
+<!-- Slide 8: Data Cleaning Concepts -->
+<div class="slide">
+    <div class="slide-number">8/20</div>
+    <div class="slide-header">
+        <h1>What is Data Cleaning?</h1>
+    </div>
+    <div class="content">
+        <div class="icon">🧹</div>
+        <h2>Making Data Fit for Purpose</h2>
+        
+        <div class="large-text">Data cleaning is the process of identifying and fixing problems in datasets to improve their quality and usefulness.</div>
+
+        <h3>The Data Cleaning Process</h3>
+        <div style="display: flex; justify-content: space-between; align-items: center; margin: 30px 0;">
+            <div style="background: #f0f8ff; padding: 20px; border-radius: 10px; flex: 1; margin: 0 10px; text-align: center;">
+                <h4>1. DISCOVER</h4>
+                <p>Find the problems</p>
+            </div>
+            <div style="font-size: 2em; color: #009933;">→</div>
+            <div style="background: #f0f8ff; padding: 20px; border-radius: 10px; flex: 1; margin: 0 10px; text-align: center;">
+                <h4>2. DEFINE</h4>
+                <p>Decide how to fix them</p>
+            </div>
+            <div style="font-size: 2em; color: #009933;">→</div>
+            <div style="background: #f0f8ff; padding: 20px; border-radius: 10px; flex: 1; margin: 0 10px; text-align: center;">
+                <h4>3. DELIVER</h4>
+                <p>Apply the fixes</p>
+            </div>
+        </div>
+
+        <div class="highlight-box">
+            <h3>Key Principle</h3>
+            <p>Always keep a copy of the original data before making any changes. You might need to go back and try a different approach.</p>
+        </div>
+    </div>
+</div>
+
+<!-- Slide 9: Data Validation Rules -->
+<div class="slide">
+    <div class="slide-number">9/20</div>
+    <div class="slide-header">
+        <h1>Data Validation Rules</h1>
+    </div>
+    <div class="content">
+        <h2>Setting Quality Standards</h2>
+        
+        <div class="two-column">
+            <div>
+                <h3>📅 Date Rules</h3>
+                <ul class="bullet-points">
+                    <li>Birth date must be before employment date</li>
+                    <li>Employment date cannot be in the future</li>
+                    <li>Injury date must be during employment period</li>
+                    <li>Payment dates must be in valid ranges</li>
+                </ul>
+
+                <h3>💰 Financial Rules</h3>
+                <ul class="bullet-points">
+                    <li>Salaries must be above minimum wage</li>
+                    <li>Contribution amounts must match salary</li>
+                    <li>Claim amounts must be reasonable</li>
+                    <li>No negative financial values</li>
+                </ul>
+            </div>
+            <div>
+                <h3>👤 Personal Data Rules</h3>
+                <ul class="bullet-points">
+                    <li>Age must be between 16-65 years</li>
+                    <li>Names cannot be blank</li>
+                    <li>ID numbers must follow correct format</li>
+                    <li>Contact information must be valid</li>
+                </ul>
+
+                <h3>🏢 Business Rules</h3>
+                <ul class="bullet-points">
+                    <li>Industry codes must be valid</li>
+                    <li>Employee count must match payroll</li>
+                    <li>Company size must be reasonable</li>
+                    <li>Registration details must be complete</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="highlight-box">
+            <strong>Best Practice:</strong> Create a "validation checklist" that can be applied to every dataset before analysis begins.
+        </div>
+    </div>
+</div>
+
+<!-- Slide 10: Dealing with Missing Data -->
+<div class="slide">
+    <div class="slide-number">10/20</div>
+    <div class="slide-header">
+        <h1>Dealing with Missing Data</h1>
+    </div>
+    <div class="content">
+        <h2>Three Strategies</h2>
+        
+        <div class="highlight-box">
+            <h3>1. 🗑️ DELETE the Record</h3>
+            <p><strong>When to use:</strong> When the missing information is critical and cannot be estimated</p>
+            <p><strong>Example:</strong> A member record without a name or ID number</p>
+            <p><strong>Risk:</strong> Lose valuable information from other fields</p>
+        </div>
+
+        <div class="highlight-box">
+            <h3>2. 📝 ESTIMATE the Value</h3>
+            <p><strong>When to use:</strong> When you can make a reasonable guess based on other information</p>
+            <p><strong>Example:</strong> Use average salary for the industry if individual salary is missing</p>
+            <p><strong>Risk:</strong> Estimates might be wrong</p>
+        </div>
+
+        <div class="highlight-box">
+            <h3>3. 🏷️ FLAG as Unknown</h3>
+            <p><strong>When to use:</strong> When the missing data doesn't affect your current analysis</p>
+            <p><strong>Example:</strong> Mark phone number as "not provided" but keep the record</p>
+            <p><strong>Risk:</strong> Might cause problems in future analysis</p>
+        </div>
+
+        <div class="warning-box">
+            <strong>Decision Framework:</strong> Ask yourself: "How important is this field for my current purpose?" and "Can I get the missing information from another source?"
+        </div>
+    </div>
+</div>
+
+<!-- Slide 11: Introduction to Basic Analysis -->
+<div class="slide">
+    <div class="slide-number">11/20</div>
+    <div class="slide-header">
+        <h1>Introduction to Basic Analysis</h1>
+    </div>
+    <div class="content">
+        <div class="icon">📈</div>
+        <h2>From Data to Insights</h2>
+        
+        <div class="large-text">Analysis is about finding patterns and answers in your data</div>
+
+        <h3>Three Types of Questions We Can Answer</h3>
+        
+        <div class="highlight-box">
+            <h4>1. What Happened? (Descriptive)</h4>
+            <ul class="bullet-points">
+                <li>How many claims did we receive last month?</li>
+                <li>Which industries have the highest contribution rates?</li>
+                <li>What was our average processing time?</li>
+            </ul>
+        </div>
+
+        <div class="highlight-box">
+            <h4>2. Why Did It Happen? (Diagnostic)</h4>
+            <ul class="bullet-points">
+                <li>Why did claims increase in the construction sector?</li>
+                <li>What caused the drop in contributions from Lagos?</li>
+                <li>Why are processing times longer in some offices?</li>
+            </ul>
+        </div>
+
+        <div class="highlight-box">
+            <h4>3. What Will Happen? (Predictive)</h4>
+            <ul class="bullet-points">
+                <li>How many claims should we expect next year?</li>
+                <li>Will contribution growth continue at current rates?</li>
+                <li>Do we have enough reserves for future needs?</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<!-- Slide 12: Understanding Averages -->
+<div class="slide">
+    <div class="slide-number">12/20</div>
+    <div class="slide-header">
+        <h1>Understanding Averages and What They Tell Us</h1>
+    </div>
+    <div class="content">
+        <h2>Three Ways to Find the "Typical" Value</h2>
+        
+        <div style="background: #f9f9f9; padding: 20px; border-radius: 10px; margin: 20px 0;">
+            <h3>Example: Monthly Salaries of 7 Workers</h3>
+            <p style="font-size: 1.2em; text-align: center;"><strong>₦45,000 | ₦50,000 | ₦55,000 | ₦60,000 | ₦65,000 | ₦70,000 | ₦200,000</strong></p>
+        </div>
+
+        <div class="two-column">
+            <div>
+                <div class="highlight-box">
+                    <h3>📊 MEAN (Average)</h3>
+                    <p><strong>Calculation:</strong> Add all values ÷ Count</p>
+                    <p><strong>Result:</strong> ₦77,857</p>
+                    <p><strong>Problem:</strong> High value (₦200,000) makes average misleading</p>
+                </div>
+
+                <div class="highlight-box">
+                    <h3>🎯 MEDIAN (Middle)</h3>
+                    <p><strong>Calculation:</strong> The middle value when sorted</p>
+                    <p><strong>Result:</strong> ₦60,000</p>
+                    <p><strong>Advantage:</strong> Not affected by extreme values</p>
+                </div>
+            </div>
+            <div>
+                <div class="highlight-box">
+                    <h3>📈 MODE (Most Common)</h3>
+                    <p><strong>Calculation:</strong> The value that appears most often</p>
+                    <p><strong>Result:</strong> No mode (all values different)</p>
+                    <p><strong>Useful for:</strong> Categories like "most common injury type"</p>
+                </div>
+
+                <div class="warning-box">
+                    <h3>Key Lesson</h3>
+                    <p>Don't rely on just one measure. The median (₦60,000) better represents typical salary than the mean (₦77,857) in this example.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Slide 13: Spotting Trends -->
+<div class="slide">
+    <div class="slide-number">13/20</div>
+    <div class="slide-header">
+        <h1>Spotting Trends in NSITF Data</h1>
+    </div>
+    <div class="content">
+        <h2>Patterns That Matter for Decision Making</h2>
+        
+        <div class="two-column">
+            <div>
+                <h3>📈 Growth Trends</h3>
+                <ul class="bullet-points">
+                    <li><strong>Member Registration:</strong> Are we gaining or losing members?</li>
+                    <li><strong>Contribution Growth:</strong> Is income increasing with inflation?</li>
+                    <li><strong>Coverage Expansion:</strong> Are we reaching new industries/regions?</li>
+                </ul>
+
+                <h3>📊 Seasonal Patterns</h3>
+                <ul class="bullet-points">
+                    <li><strong>Contribution Cycles:</strong> Do employers pay more in certain months?</li>
+                    <li><strong>Claims Seasonality:</strong> More accidents during harvest/construction seasons?</li>
+                    <li><strong>Administrative Peaks:</strong> Busy periods for renewals/applications?</li>
+                </ul>
+            </div>
+            <div>
+                <h3>⚠️ Warning Signs</h3>
+                <ul class="bullet-points">
+                    <li><strong>Declining Compliance:</strong> More employers missing payments</li>
+                    <li><strong>Rising Claims:</strong> Sudden increase in accident rates</li>
+                    <li><strong>Processing Delays:</strong> Longer time to handle applications</li>
+                </ul>
+
+                <h3>🎯 Performance Indicators</h3>
+                <ul class="bullet-points">
+                    <li><strong>Claims Ratio:</strong> Claims paid vs. contributions received</li>
+                    <li><strong>Collection Rate:</strong> Actual vs. expected contributions</li>
+                    <li><strong>Service Quality:</strong> Processing times and satisfaction scores</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="highlight-box">
+            <strong>Trend Analysis Tip:</strong> Look at data over at least 12 months to account for seasonal variations. Compare year-over-year to see real changes.
+        </div>
+    </div>
+</div>
+
+<!-- Slide 14: Comparing Groups -->
+<div class="slide">
+    <div class="slide-number">14/20</div>
+    <div class="slide-header">
+        <h1>Comparing Groups and Categories</h1>
+    </div>
+    <div class="content">
+        <h2>Finding Differences That Matter</h2>
+        
+        <div class="highlight-box">
+            <h3>Example: Claims Analysis by Industry</h3>
+            <div style="background: white; padding: 15px; border-radius: 5px; margin: 15px 0;">
+                <table style="width: 100%; border-collapse: collapse;">
+                    <tr style="background: #003366; color: white;">
+                        <th style="padding: 10px; text-align: left;">Industry</th>
+                        <th style="padding: 10px; text-align: right;">Members</th>
+                        <th style="padding: 10px; text-align: right;">Claims</th>
+                        <th style="padding: 10px; text-align: right;">Claims Rate</th>
+                    </tr>
+                    <tr style="background: #f9f9f9;">
+                        <td style="padding: 10px;">Construction</td>
+                        <td style="padding: 10px; text-align: right;">125,000</td>
+                        <td style="padding: 10px; text-align: right;">1,250</td>
+                        <td style="padding: 10px; text-align: right; color: #FF6600; font-weight: bold;">1.0%</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 10px;">Manufacturing</td>
+                        <td style="padding: 10px; text-align: right;">200,000</td>
+                        <td style="padding: 10px; text-align: right;">1,000</td>
+                        <td style="padding: 10px; text-align: right; color: #009933;">0.5%</td>
+                    </tr>
+                    <tr style="background: #f9f9f9;">
+                        <td style="padding: 10px;">Services</td>
+                        <td style="padding: 10px; text-align: right;">300,000</td>
+                        <td style="padding: 10px; text-align: right;">600</td>
+                        <td style="padding: 10px; text-align: right; color: #009933;">0.2%</td>
+                    </tr>
+                </table>
+            </div>
+            <p><strong>Insight:</strong> Construction workers are 5 times more likely to have claims than service workers. This suggests higher premiums for construction companies.</p>
+        </div>
+
+        <h3>Questions to Ask When Comparing</h3>
+        <ul class="bullet-points">
+            <li>Are the differences large enough to be meaningful?</li>
+            <li>Do the patterns make sense given what we know about each group?</li>
+            <li>Are we comparing similar things (same time period, same conditions)?</li>
+            <li>What actions should we take based on these differences?</li>
+        </ul>
+    </div>
+</div>
+
+<!-- Slide 15: Key Performance Indicators -->
+<div class="slide">
+    <div class="slide-number">15/20</div>
+    <div class="slide-header">
+        <h1>Key Performance Indicators for NSITF</h1>
+    </div>
+    <div class="content">
+        <h2>Measuring What Matters</h2>
+        
+        <div class="two-column">
+            <div>
+                <h3>💰 Financial Health</h3>
+                <div class="highlight-box">
+                    <h4>Claims Ratio</h4>
+                    <p>Claims Paid ÷ Contributions Received</p>
+                    <p><strong>Good:</strong> 0.75 or below</p>
+                    <p><strong>Warning:</strong> Above 0.85</p>
+                </div>
+                
+                <div class="highlight-box">
+                    <h4>Collection Rate</h4>
+                    <p>Actual Collections ÷ Expected Collections</p>
+                    <p><strong>Good:</strong> 95% or above</p>
+                    <p><strong>Warning:</strong> Below 90%</p>
+                </div>
+            </div>
+            <div>
+                <h3>⚡ Operational Efficiency</h3>
+                <div class="highlight-box">
+                    <h4>Average Processing Time</h4>
+                    <p>Days from application to completion</p>
+                    <p><strong>Target:</strong> 30 days or less</p>
+                    <p><strong>Warning:</strong> Above 45 days</p>
+                </div>
+                
+                <div class="highlight-box">
+                    <h4>Member Growth Rate</h4>
+                    <p>(New Members - Lost Members) ÷ Total Members</p>
+                    <p><strong>Good:</strong> 5% annual growth</p>
+                    <p><strong>Warning:</strong> Negative growth</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="warning-box">
+            <h3>Dashboard Approach</h3>
+            <p>Track 4-6 key indicators monthly. Too many numbers make it hard to focus on what's important. Use red/yellow/green status to quickly identify problems.</p>
+        </div>
+    </div>
+</div>
+
+<!-- Slide 16: Making Data-Driven Decisions -->
+<div class="slide">
+    <div class="slide-number">16/20</div>
+    <div class="slide-header">
+        <h1>Making Data-Driven Decisions</h1>
+    </div>
+    <div class="content">
+        <h2>From Analysis to Action</h2>
+        
+        <div class="highlight-box">
+            <h3>The SODA Framework</h3>
+            <div style="display: flex; justify-content: space-between; margin: 20px 0;">
+                <div style="flex: 1; margin: 0 10px; text-align: center; background: #f0f8ff; padding: 15px; border-radius: 10px;">
+                    <h4 style="color: #003366;">S - SITUATION</h4>
+                    <p>What is the current state?</p>
+                </div>
+                <div style="flex: 1; margin: 0 10px; text-align: center; background: #f0f8ff; padding: 15px; border-radius: 10px;">
+                    <h4 style="color: #003366;">O - OBJECTIVES</h4>
+                    <p>What do we want to achieve?</p>
+                </div>
+                <div style="flex: 1; margin: 0 10px; text-align: center; background: #f0f8ff; padding: 15px; border-radius: 10px;">
+                    <h4 style="color: #003366;">D - DECISION</h4>
+                    <p>What options do we have?</p>
+                </div>
+                <div style="flex: 1; margin: 0 10px; text-align: center; background: #f0f8ff; padding: 15px; border-radius: 10px;">
+                    <h4 style="color: #003366;">A - ACTION</h4>
+                    <p>What will we do?</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="highlight-box">
+            <h3>Example: High Claims in Construction Industry</h3>
+            <ul class="bullet-points">
+                <li><strong>Situation:</strong> Construction claims are 2x higher than other industries</li>
+                <li><strong>Objective:</strong> Reduce claims while maintaining coverage</li>
+                <li><strong>Decision Options:</strong> Higher premiums, safety training programs, or stricter safety requirements</li>
+                <li><strong>Action:</strong> Implement mandatory safety training with premium discounts for compliance</li>
+            </ul>
+        </div>
+
+        <div class="warning-box">
+            <strong>Remember:</strong> Data shows you what happened, but you need experience and judgment to decide what to do about it.
+        </div>
+    </div>
+</div>
+
+<!-- Slide 17: Common Mistakes to Avoid -->
+<div class="slide">
+    <div class="slide-number">17/20</div>
+    <div class="slide-header">
+        <h1>Common Mistakes to Avoid</h1>
+    </div>
+    <div class="content">
+        <h2>Learning from Others' Experiences</h2>
+        
+        <div class="two-column">
+            <div>
+                <div class="warning-box">
+                    <h3>❌ Jumping to Conclusions</h3>
+                    <p><strong>Problem:</strong> Seeing one month of data and making major policy changes</p>
+                    <p><strong>Solution:</strong> Look at longer trends and multiple indicators</p>
+                </div>
+
+                <div class="warning-box">
+                    <h3>❌ Ignoring Context</h3>
+                    <p><strong>Problem:</strong> Not considering external factors (economic conditions, seasonal effects)</p>
+                    <p><strong>Solution:</strong> Always ask "what else could explain this pattern?"</p>
+                </div>
+
+                <div class="warning-box">
+                    <h3>❌ Assuming Correlation = Causation</h3>
+                    <p><strong>Problem:</strong> Thinking that because two things happen together, one causes the other</p>
+                    <p><strong>Solution:</strong> Look for logical explanations and test hypotheses</p>
+                </div>
+            </div>
+            <div>
+                <div class="warning-box">
+                    <h3>❌ Perfectionism Paralysis</h3>
+                    <p><strong>Problem:</strong> Waiting for perfect data before making any decisions</p>
+                    <p><strong>Solution:</strong> Use the best data available and improve over time</p>
+                </div>
+
+                <div class="warning-box">
+                    <h3>❌ Analysis Overload</h3>
+                    <p><strong>Problem:</strong> Creating so many reports that no one reads them</p>
+                    <p><strong>Solution:</strong> Focus on actionable insights for specific decisions</p>
+                </div>
+
+                <div class="warning-box">
+                    <h3>❌ Forgetting the Human Element</h3>
+                    <p><strong>Problem:</strong> Making decisions based only on numbers without considering people</p>
+                    <p><strong>Solution:</strong> Remember that data represents real members and employers</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="highlight-box">
+            <strong>Golden Rule:</strong> Be curious, be cautious, and always ask "does this make sense?"
+        </div>
+    </div>
+</div>
+
+<!-- Slide 18: Tools and Resources -->
+<div class="slide">
+    <div class="slide-number">18/20</div>
+    <div class="slide-header">
+        <h1>Tools and Resources for NSITF Staff</h1>
+    </div>
+    <div class="content">
+        <h2>Building Your Data Skills</h2>
+        
+        <div class="two-column">
+            <div>
+                <h3>🛠️ Essential Tools</h3>
+                <ul class="bullet-points">
+                    <li><strong>Microsoft Excel:</strong> Basic analysis and simple charts</li>
+                    <li><strong>NSITF Database:</strong> Source of all member and employer data</li>
+                    <li><strong>Calculator:</strong> Quick calculations and validation</li>
+                    <li><strong>Calendar:</strong> Understanding time periods and deadlines</li>
+                </ul>
+
+                <h3>📚 Learning Resources</h3>
+                <ul class="bullet-points">
+                    <li><strong>Excel Online Training:</strong> Microsoft's free tutorials</li>
+                    <li><strong>NSITF Data Manual:</strong> Internal guidelines and procedures</li>
+                    <li><strong>Industry Reports:</strong> Examples from other insurance organizations</li>
+                    <li><strong>Peer Learning:</strong> Regular team discussions and sharing</li>
+                </ul>
+            </div>
+            <div>
+                <h3>🎯 Skill Development Path</h3>
+                <div class="highlight-box">
+                    <h4>Level 1: Data Awareness</h4>
+                    <ul class="bullet-points">
+                        <li>Recognize data quality issues</li>
+                        <li>Understand basic statistics</li>
+                        <li>Read and interpret reports</li>
+                    </ul>
+                </div>
+
+                <div class="highlight-box">
+                    <h4>Level 2: Data Application</h4>
+                    <ul class="bullet-points">
+                        <li>Create simple reports in Excel</li>
+                        <li>Perform basic data validation</li>
+                        <li>Calculate key performance indicators</li>
+                    </ul>
+                </div>
+
+                <div class="highlight-box">
+                    <h4>Level 3: Data Analysis</h4>
+                    <ul class="bullet-points">
+                        <li>Identify trends and patterns</li>
+                        <li>Make data-driven recommendations</li>
+                        <li>Present findings to management</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Slide 19: Next Steps -->
+<div class="slide">
+    <div class="slide-number">19/20</div>
+    <div class="slide-header">
+        <h1>Your Next Steps</h1>
+    </div>
+    <div class="content">
+        <h2>Putting Learning into Practice</h2>
+        
+        <div class="highlight-box">
+            <h3>🎯 This Week</h3>
+            <ul class="bullet-points">
+                <li>Review one dataset you work with regularly</li>
+                <li>Identify 2-3 potential data quality issues</li>
+                <li>Calculate one simple statistic (average, count, percentage)</li>
+                <li>Share your findings with a colleague</li>
+            </ul>
+        </div>
+
+        <div class="highlight-box">
+            <h3>📅 This Month</h3>
+            <ul class="bullet-points">
+                <li>Learn one new Excel function for data analysis</li>
+                <li>Create a simple trend chart for your area</li>
+                <li>Attend a data quality meeting or training session</li>
+                <li>Document one data validation rule for your work</li>
+            </ul>
+        </div>
+
+        <div class="highlight-box">
+            <h3>🚀 This Quarter</h3>
+            <ul class="bullet-points">
+                <li>Propose one improvement to current data collection</li>
+                <li>Create a monthly KPI dashboard for your department</li>
+                <li>Train a colleague on data quality best practices</li>
+                <li>Present a data insight to your supervisor</li>
+            </ul>
+        </div>
+
+        <div class="warning-box">
+            <strong>Remember:</strong> Data skills improve with practice. Start small and build confidence gradually.
+        </div>
+    </div>
+</div>
+
+<!-- Slide 20: Conclusion -->
+<div class="slide">
+    <div class="slide-number">20/20</div>
+    <div class="slide-header">
+        <h1>Thank You & Questions</h1>
+    </div>
+    <div class="content">
+        <div class="icon">🎓</div>
+        <h2>Key Takeaways</h2>
+        
+        <div class="large-text">Data is the foundation of everything we do at NSITF</div>
+
+        <div class="two-column">
+            <div>
+                <h3>💡 Remember</h3>
+                <ul class="bullet-points">
+                    <li>Quality data leads to quality decisions</li>
+                    <li>Prevention is better than correction</li>
+                    <li>Simple analysis often provides powerful insights</li>
+                    <li>Context matters as much as numbers</li>
+                    <li>Every small improvement helps</li>
+                </ul>
+            </div>
+            <div>
+                <h3>🎯 Your Role</h3>
+                <ul class="bullet-points">
+                    <li>Be a guardian of data quality</li>
+                    <li>Ask questions when something doesn't look right</li>
+                    <li>Share insights that can help improve operations</li>
+                    <li>Continue learning and developing your skills</li>
+                    <li>Help colleagues understand the importance of good data</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="navigation">
+    <button class="nav-btn" onclick="previousSlide()" id="prevBtn">← Previous</button>
+    <span class="slide-counter">
+        <span id="currentSlide">1</span> / <span id="totalSlides">20</span>
+    </span>
+    <button class="nav-btn" onclick="nextSlide()" id="nextBtn">Next →</button>
+</div>
+
+<script>
+let currentSlideIndex = 0;
+const slides = document.querySelectorAll('.slide');
+const totalSlides = slides.length;
+
+document.getElementById('totalSlides').textContent = totalSlides;
+
+function showSlide(index) {
+    slides.forEach(slide => slide.classList.remove('active'));
+    slides[index].classList.add('active');
+    
+    document.getElementById('currentSlide').textContent = index + 1;
+    document.getElementById('prevBtn').disabled = index === 0;
+    document.getElementById('nextBtn').disabled = index === totalSlides - 1;
+}
+
+function nextSlide() {
+    if (currentSlideIndex < totalSlides - 1) {
+        currentSlideIndex++;
+        showSlide(currentSlideIndex);
+    }
+}
+
+function previousSlide() {
+    if (currentSlideIndex > 0) {
+        currentSlideIndex--;
+        showSlide(currentSlideIndex);
+    }
+}
+
+// Keyboard navigation
+document.addEventListener('keydown', function(event) {
+    if (event.key === 'ArrowRight' || event.key === ' ') {
+        nextSlide();
+    } else if (event.key === 'ArrowLeft') {
+        previousSlide();
+    }
+});
+
+// Initialize
+showSlide(0);
+</script>
+
+</body>
+</html>

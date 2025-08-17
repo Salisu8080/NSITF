@@ -1,0 +1,1229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Introduction to SQL and R for Actuarial Data Management</title>
+	<link rel="icon" href="./NSITF.png" type="image/png">
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+        }
+        .slide {
+            width: 90%;
+            max-width: 1000px;
+            min-height: 600px;
+            margin: 20px auto;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            padding: 40px;
+            display: none;
+            position: relative;
+        }
+        .slide.active {
+            display: block;
+        }
+        .slide-header {
+            background: #003366;
+            color: white;
+            padding: 20px;
+            margin: -40px -40px 30px -40px;
+            border-radius: 10px 10px 0 0;
+            text-align: center;
+        }
+        .slide-number {
+            position: absolute;
+            top: 10px;
+            right: 20px;
+            background: #FF6600;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+        }
+        h1 {
+            margin: 0;
+            font-size: 2.2em;
+            font-weight: bold;
+        }
+        h2 {
+            color: #003366;
+            border-bottom: 3px solid #009933;
+            padding-bottom: 10px;
+            margin-top: 30px;
+        }
+        h3 {
+            color: #FF6600;
+            margin-top: 25px;
+        }
+        .content {
+            font-size: 1.1em;
+            line-height: 1.6;
+        }
+        .highlight-box {
+            background: #f0f8ff;
+            border-left: 5px solid #009933;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        .warning-box {
+            background: #fff5f5;
+            border-left: 5px solid #FF6600;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        .two-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin: 20px 0;
+        }
+        .three-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 20px;
+            margin: 20px 0;
+        }
+        .bullet-points {
+            list-style: none;
+            padding: 0;
+        }
+        .bullet-points li {
+            margin: 15px 0;
+            padding-left: 30px;
+            position: relative;
+        }
+        .bullet-points li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #009933;
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+        .navigation {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #003366;
+            padding: 10px 20px;
+            border-radius: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+        .nav-btn {
+            background: #009933;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            margin: 0 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        .nav-btn:hover {
+            background: #007722;
+        }
+        .nav-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+        .slide-counter {
+            color: white;
+            margin: 0 15px;
+        }
+        .large-text {
+            font-size: 1.3em;
+            text-align: center;
+            color: #003366;
+            font-weight: bold;
+            margin: 30px 0;
+        }
+        .icon {
+            font-size: 3em;
+            color: #009933;
+            text-align: center;
+            margin: 20px 0;
+        }
+        .tool-comparison {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 20px 0;
+        }
+        .sql-box {
+            background: #e6f3ff;
+            border: 3px solid #0066cc;
+            padding: 20px;
+            border-radius: 10px;
+        }
+        .r-box {
+            background: #f0f8e6;
+            border: 3px solid #669900;
+            padding: 20px;
+            border-radius: 10px;
+        }
+        .workflow-step {
+            background: #f9f9f9;
+            border: 2px solid #009933;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            margin: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Slide 1: Title Slide -->
+<div class="slide active">
+    <div class="slide-number">1/15</div>
+    <div class="slide-header">
+        <h1>Introduction to SQL and R for Actuarial Data Management</h1>
+        <p style="font-size: 1.2em; margin-top: 20px;">Understanding Modern Data Tools</p>
+        <p style="font-size: 1em; margin-top: 15px;">Nigeria Social Insurance Trust Fund (NSITF) Training</p>
+    </div>
+    <div class="content">
+        <div class="large-text">Session Duration: 1.5 Hours</div>
+        <div class="two-column">
+            <div>
+                <h3>What We'll Learn Today:</h3>
+                <ul class="bullet-points">
+                    <li>What SQL and R are and why they matter</li>
+                    <li>How these tools help with NSITF data</li>
+                    <li>When to use each tool</li>
+                    <li>Basic concepts without technical details</li>
+                </ul>
+            </div>
+            <div>
+                <h3>Learning Objectives:</h3>
+                <ul class="bullet-points">
+                    <li>Understand the purpose of SQL and R</li>
+                    <li>Recognize when these tools are needed</li>
+                    <li>Know how they fit into NSITF workflows</li>
+                    <li>Make informed decisions about tool selection</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Slide 2: The Data Challenge at NSITF -->
+<div class="slide">
+    <div class="slide-number">2/15</div>
+    <div class="slide-header">
+        <h1>The Data Challenge at NSITF</h1>
+    </div>
+    <div class="content">
+        <div class="icon">📊</div>
+        <h2>Why We Need Better Tools</h2>
+        
+        <div class="large-text">NSITF handles massive amounts of data every day</div>
+
+        <div class="highlight-box">
+            <h3>📈 NSITF by the Numbers</h3>
+            <div class="three-column">
+                <div style="text-align: center; background: #f0f8ff; padding: 20px; border-radius: 10px;">
+                    <h4 style="font-size: 2em; color: #003366; margin: 0;">2.5M+</h4>
+                    <p><strong>Active Members</strong></p>
+                    <p>Each with contribution history, personal details, and claims records</p>
+                </div>
+                <div style="text-align: center; background: #f0f8ff; padding: 20px; border-radius: 10px;">
+                    <h4 style="font-size: 2em; color: #003366; margin: 0;">45,000+</h4>
+                    <p><strong>Registered Employers</strong></p>
+                    <p>Across all industries and states with varying payroll sizes</p>
+                </div>
+                <div style="text-align: center; background: #f0f8ff; padding: 20px; border-radius: 10px;">
+                    <h4 style="font-size: 2em; color: #003366; margin: 0;">100,000s</h4>
+                    <p><strong>Monthly Transactions</strong></p>
+                    <p>Contributions, claims, payments, and adjustments</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="two-column">
+            <div>
+                <div class="warning-box">
+                    <h3>❌ Current Limitations</h3>
+                    <ul class="bullet-points">
+                        <li>Excel crashes with large datasets</li>
+                        <li>Manual processes take too long</li>
+                        <li>Difficult to combine different data sources</li>
+                        <li>Hard to spot patterns in millions of records</li>
+                        <li>Time-consuming report generation</li>
+                    </ul>
+                </div>
+            </div>
+            <div>
+                <div class="highlight-box">
+                    <h3>✅ What We Need</h3>
+                    <ul class="bullet-points">
+                        <li>Handle millions of records efficiently</li>
+                        <li>Automate repetitive analysis tasks</li>
+                        <li>Combine data from multiple sources</li>
+                        <li>Perform advanced statistical analysis</li>
+                        <li>Generate reports quickly and accurately</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Slide 3: Meet SQL and R -->
+<div class="slide">
+    <div class="slide-number">3/15</div>
+    <div class="slide-header">
+        <h1>Meet SQL and R: Your Data Partners</h1>
+    </div>
+    <div class="content">
+        <h2>Two Powerful Tools, Different Purposes</h2>
+
+        <div class="tool-comparison">
+            <div class="sql-box">
+                <h3 style="color: #0066cc; text-align: center;">SQL</h3>
+                <h4 style="text-align: center;">The Data Retriever</h4>
+                <div class="icon" style="color: #0066cc;">🗃️</div>
+                
+                <h4>What it does:</h4>
+                <ul class="bullet-points">
+                    <li>Asks questions to databases</li>
+                    <li>Finds specific information quickly</li>
+                    <li>Combines data from different tables</li>
+                    <li>Filters and sorts large datasets</li>
+                </ul>
+
+                <h4>Think of it as:</h4>
+                <p style="font-style: italic; text-align: center;">"A very smart librarian who can find any book (data) instantly"</p>
+            </div>
+
+            <div class="r-box">
+                <h3 style="color: #669900; text-align: center;">R</h3>
+                <h4 style="text-align: center;">The Data Analyzer</h4>
+                <div class="icon" style="color: #669900;">🔬</div>
+                
+                <h4>What it does:</h4>
+                <ul class="bullet-points">
+                    <li>Performs complex calculations</li>
+                    <li>Creates statistical models</li>
+                    <li>Makes predictions about the future</li>
+                    <li>Creates professional charts and graphs</li>
+                </ul>
+
+                <h4>Think of it as:</h4>
+                <p style="font-style: italic; text-align: center;">"A brilliant scientist who can find patterns and make predictions"</p>
+            </div>
+        </div>
+
+        <div class="highlight-box">
+            <h3>🤝 Perfect Partnership</h3>
+            <p style="text-align: center; font-size: 1.2em;">SQL gets the data → R analyzes the data → You get insights</p>
+        </div>
+    </div>
+</div>
+
+<!-- Slide 4: What is SQL? -->
+<div class="slide">
+    <div class="slide-number">4/15</div>
+    <div class="slide-header">
+        <h1>What is SQL?</h1>
+    </div>
+    <div class="content">
+        <div class="icon">🗃️</div>
+        <h2>Structured Query Language</h2>
+        
+        <div class="large-text">SQL is like asking questions to a database in a structured way</div>
+
+        <div class="highlight-box">
+            <h3>🗣️ SQL in Plain English</h3>
+            <p>Instead of looking through thousands of files manually, you can ask the computer:</p>
+            <div style="background: #f0f8ff; padding: 20px; border-radius: 10px; margin: 20px 0;">
+                <h4>Human Question:</h4>
+                <p style="color: #666; font-style: italic;">"Show me all members from Lagos State who made contributions in January 2024"</p>
+                
+                <h4>What SQL Does:</h4>
+                <p style="color: #003366; font-weight: bold;">Instantly searches through millions of records and gives you exactly what you asked for</p>
+            </div>
+        </div>
+
+        <div class="two-column">
+            <div>
+                <h3>🎯 Why SQL Matters for NSITF</h3>
+                <ul class="bullet-points">
+                    <li><strong>Speed:</strong> Answers in seconds, not hours</li>
+                    <li><strong>Accuracy:</strong> No human counting errors</li>
+                    <li><strong>Flexibility:</strong> Can ask any question about the data</li>
+                    <li><strong>Consistency:</strong> Same question always gives same answer</li>
+                    <li><strong>Automation:</strong> Can run the same reports automatically</li>
+                </ul>
+            </div>
+            <div>
+                <h3>📋 Common NSITF Questions SQL Can Answer</h3>
+                <ul class="bullet-points">
+                    <li>How many new members joined last month?</li>
+                    <li>Which employers are behind on payments?</li>
+                    <li>What's the total contributions by state?</li>
+                    <li>How many claims are still pending?</li>
+                    <li>Which industries have the highest accident rates?</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="warning-box">
+            <strong>Important:</strong> You don't need to become a programmer. Understanding what SQL can do helps you work better with technical colleagues.
+        </div>
+    </div>
+</div>
+
+<!-- Slide 5: SQL in Action at NSITF -->
+<div class="slide">
+    <div class="slide-number">5/15</div>
+    <div class="slide-header">
+        <h1>SQL in Action at NSITF</h1>
+    </div>
+    <div class="content">
+        <h2>Real-World Examples</h2>
+
+        <div class="highlight-box">
+            <h3>📊 Scenario 1: Monthly Contribution Report</h3>
+            <div style="background: #f9f9f9; padding: 20px; border-radius: 10px; margin: 15px 0;">
+                <h4>The Old Way (Manual):</h4>
+                <ul style="color: #666;">
+                    <li>Download multiple Excel files from different systems</li>
+                    <li>Manually combine and clean the data</li>
+                    <li>Create pivot tables and charts</li>
+                    <li>Double-check calculations</li>
+                    <li><strong>Time needed: 2-3 days</strong></li>
+                </ul>
+                
+                <h4>The SQL Way (Automated):</h4>
+                <ul style="color: #009933;">
+                    <li>Ask database for all contribution data for the month</li>
+                    <li>Automatically group by state, industry, employer size</li>
+                    <li>Calculate totals, averages, and growth rates</li>
+                    <li>Export clean data ready for visualization</li>
+                    <li><strong>Time needed: 15 minutes</strong></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="two-column">
+            <div>
+                <div class="highlight-box">
+                    <h3>🏥 Scenario 2: Claims Analysis</h3>
+                    <h4>Business Question:</h4>
+                    <p>"Which industries have claims rates above the national average?"</p>
+                    
+                    <h4>SQL's Role:</h4>
+                    <ul class="bullet-points">
+                        <li>Calculate national average claims rate</li>
+                        <li>Group claims by industry</li>
+                        <li>Compare each industry to average</li>
+                        <li>Rank industries by risk level</li>
+                    </ul>
+                </div>
+            </div>
+            <div>
+                <div class="highlight-box">
+                    <h3>🗺️ Scenario 3: Coverage Analysis</h3>
+                    <h4>Business Question:</h4>
+                    <p>"How is our membership growing across different states?"</p>
+                    
+                    <h4>SQL's Role:</h4>
+                    <ul class="bullet-points">
+                        <li>Count new registrations by state and month</li>
+                        <li>Calculate growth rates</li>
+                        <li>Identify fastest and slowest growing regions</li>
+                        <li>Find patterns in registration trends</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Slide 6: What is R? -->
+<div class="slide">
+    <div class="slide-number">6/15</div>
+    <div class="slide-header">
+        <h1>What is R?</h1>
+    </div>
+    <div class="content">
+        <div class="icon">🔬</div>
+        <h2>The Statistical Analysis Powerhouse</h2>
+        
+        <div class="large-text">R is like having a team of expert statisticians and data scientists at your fingertips</div>
+
+        <div class="highlight-box">
+            <h3>🧮 R in Plain English</h3>
+            <p>R takes data and helps you understand what it really means:</p>
+            <div style="background: #f0f8ff; padding: 20px; border-radius: 10px; margin: 20px 0;">
+                <div class="two-column">
+                    <div>
+                        <h4>Raw Data Says:</h4>
+                        <p style="color: #666; font-style: italic;">"Construction claims: 1,250<br>Manufacturing claims: 1,000<br>Services claims: 600"</p>
+                    </div>
+                    <div>
+                        <h4>R Analysis Reveals:</h4>
+                        <p style="color: #003366; font-weight: bold;">"Construction has 3x higher risk rate. Trend is increasing 15% annually. Recommend safety intervention."</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="two-column">
+            <div>
+                <h3>🎯 What R Does for NSITF</h3>
+                <ul class="bullet-points">
+                    <li><strong>Spot Trends:</strong> See patterns in contribution data</li>
+                    <li><strong>Predict Future:</strong> Forecast claims and membership growth</li>
+                    <li><strong>Risk Assessment:</strong> Calculate probability of different scenarios</li>
+                    <li><strong>Quality Control:</strong> Find unusual patterns that need attention</li>
+                    <li><strong>Beautiful Charts:</strong> Create professional visualizations</li>
+                </ul>
+            </div>
+            <div>
+                <h3>📈 Types of Analysis R Can Do</h3>
+                <ul class="bullet-points">
+                    <li><strong>Descriptive:</strong> What happened? (averages, totals)</li>
+                    <li><strong>Comparative:</strong> How do groups differ? (industry comparisons)</li>
+                    <li><strong>Trend Analysis:</strong> How are things changing over time?</li>
+                    <li><strong>Predictive:</strong> What might happen next?</li>
+                    <li><strong>Risk Modeling:</strong> What are the chances of different outcomes?</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="warning-box">
+            <strong>Key Point:</strong> R doesn't replace human judgment. It provides insights that help you make better decisions.
+        </div>
+    </div>
+</div>
+
+<!-- Slide 7: R in Action at NSITF -->
+<div class="slide">
+    <div class="slide-number">7/15</div>
+    <div class="slide-header">
+        <h1>R in Action at NSITF</h1>
+    </div>
+    <div class="content">
+        <h2>Turning Data into Insights</h2>
+
+        <div class="highlight-box">
+            <h3>📈 Scenario 1: Contribution Forecasting</h3>
+            <div style="background: #f9f9f9; padding: 20px; border-radius: 10px; margin: 15px 0;">
+                <h4>Business Challenge:</h4>
+                <p>"How much should we budget for contributions next year?"</p>
+                
+                <h4>R's Approach:</h4>
+                <div class="two-column">
+                    <div>
+                        <h5>Data Analysis:</h5>
+                        <ul class="bullet-points">
+                            <li>Look at 5 years of contribution history</li>
+                            <li>Account for seasonal patterns</li>
+                            <li>Consider economic growth trends</li>
+                            <li>Factor in new member registration rates</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h5>Output:</h5>
+                        <ul class="bullet-points">
+                            <li>Monthly contribution forecasts</li>
+                            <li>Confidence intervals (best/worst case)</li>
+                            <li>Key assumptions and risks</li>
+                            <li>Visual charts showing trends</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="two-column">
+            <div>
+                <div class="highlight-box">
+                    <h3>⚠️ Scenario 2: Risk Assessment</h3>
+                    <h4>Business Question:</h4>
+                    <p>"Should we adjust premium rates for different industries?"</p>
+                    
+                    <h4>R Analysis:</h4>
+                    <ul class="bullet-points">
+                        <li>Calculate claims frequency by industry</li>
+                        <li>Analyze severity of claims</li>
+                        <li>Account for industry size differences</li>
+                        <li>Test statistical significance</li>
+                        <li>Model different pricing scenarios</li>
+                    </ul>
+                </div>
+            </div>
+            <div>
+                <div class="highlight-box">
+                    <h3>🎯 Scenario 3: Performance Monitoring</h3>
+                    <h4>Business Question:</h4>
+                    <p>"How is our claims processing performance?"</p>
+                    
+                    <h4>R Analysis:</h4>
+                    <ul class="bullet-points">
+                        <li>Track processing times over time</li>
+                        <li>Compare performance across offices</li>
+                        <li>Identify bottlenecks and delays</li>
+                        <li>Predict processing capacity needs</li>
+                        <li>Create performance dashboards</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="warning-box">
+            <strong>Success Story:</strong> Using R, NSITF could predict seasonal contribution patterns and adjust staffing accordingly, improving processing times by 30%.
+        </div>
+    </div>
+</div>
+
+<!-- Slide 8: How SQL and R Work Together -->
+<div class="slide">
+    <div class="slide-number">8/15</div>
+    <div class="slide-header">
+        <h1>How SQL and R Work Together</h1>
+    </div>
+    <div class="content">
+        <h2>The Perfect Data Workflow</h2>
+
+        <div class="large-text">SQL gets the data, R analyzes the data, you make the decisions</div>
+
+        <div style="display: flex; justify-content: space-between; align-items: center; margin: 30px 0;">
+            <div class="workflow-step" style="flex: 1;">
+                <div style="font-size: 2em; color: #0066cc;">🗃️</div>
+                <h3 style="color: #0066cc;">1. SQL EXTRACTS</h3>
+                <p>Gets exactly the data you need from databases</p>
+                <ul style="text-align: left; display: inline-block;">
+                    <li>Member records</li>
+                    <li>Contribution history</li>
+                    <li>Claims data</li>
+                    <li>Financial records</li>
+                </ul>
+            </div>
+            
+            <div style="font-size: 3em; color: #009933; margin: 0 20px;">→</div>
+            
+            <div class="workflow-step" style="flex: 1;">
+                <div style="font-size: 2em; color: #669900;">🔬</div>
+                <h3 style="color: #669900;">2. R ANALYZES</h3>
+                <p>Finds patterns and creates insights</p>
+                <ul style="text-align: left; display: inline-block;">
+                    <li>Statistical analysis</li>
+                    <li>Trend identification</li>
+                    <li>Risk modeling</li>
+                    <li>Forecasting</li>
+                </ul>
+            </div>
+            
+            <div style="font-size: 3em; color: #009933; margin: 0 20px;">→</div>
+            
+            <div class="workflow-step" style="flex: 1;">
+                <div style="font-size: 2em; color: #FF6600;">👥</div>
+                <h3 style="color: #FF6600;">3. YOU DECIDE</h3>
+                <p>Make informed business decisions</p>
+                <ul style="text-align: left; display: inline-block;">
+                    <li>Policy changes</li>
+                    <li>Resource allocation</li>
+                    <li>Risk management</li>
+                    <li>Strategic planning</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="highlight-box">
+            <h3>🏢 NSITF Example: Annual Review Process</h3>
+            <div class="three-column">
+                <div style="background: #e6f3ff; padding: 15px; border-radius: 10px;">
+                    <h4>Week 1: Data Collection</h4>
+                    <p><strong>SQL Role:</strong></p>
+                    <ul class="bullet-points">
+                        <li>Extract all yearly data</li>
+                        <li>Combine multiple sources</li>
+                        <li>Clean and validate</li>
+                        <li>Prepare analysis datasets</li>
+                    </ul>
+                </div>
+                <div style="background: #f0f8e6; padding: 15px; border-radius: 10px;">
+                    <h4>Week 2: Analysis</h4>
+                    <p><strong>R Role:</strong></p>
+                    <ul class="bullet-points">
+                        <li>Performance metrics</li>
+                        <li>Trend analysis</li>
+                        <li>Risk assessment</li>
+                        <li>Future projections</li>
+                    </ul>
+                </div>
+                <div style="background: #fff0e6; padding: 15px; border-radius: 10px;">
+                    <h4>Week 3: Decisions</h4>
+                    <p><strong>Management Role:</strong></p>
+                    <ul class="bullet-points">
+                        <li>Review insights</li>
+                        <li>Set new targets</li>
+                        <li>Adjust policies</li>
+                        <li>Plan investments</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Slide 9: When to Use SQL vs R vs Excel -->
+<div class="slide">
+    <div class="slide-number">9/15</div>
+    <div class="slide-header">
+        <h1>When to Use SQL vs R vs Excel</h1>
+    </div>
+    <div class="content">
+        <h2>Choosing the Right Tool for the Job</h2>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; margin: 30px 0;">
+            <div style="background: #e6ffe6; border: 3px solid #009933; padding: 20px; border-radius: 10px;">
+                <h3 style="color: #009933; text-align: center;">📊 EXCEL</h3>
+                <h4 style="text-align: center;">The Quick Calculator</h4>
+                
+                <h4>✅ Use Excel when:</h4>
+                <ul class="bullet-points">
+                    <li>Small datasets (under 100,000 rows)</li>
+                    <li>Quick, one-time analysis</li>
+                    <li>Simple calculations</li>
+                    <li>Presenting to non-technical audiences</li>
+                    <li>Budget and financial planning</li>
+                </ul>
+
+                <h4>❌ Excel struggles with:</h4>
+                <ul style="color: #666;">
+                    <li>Millions of records</li>
+                    <li>Complex statistical analysis</li>
+                    <li>Automated recurring reports</li>
+                    <li>Combining multiple data sources</li>
+                </ul>
+            </div>
+
+            <div style="background: #e6f3ff; border: 3px solid #0066cc; padding: 20px; border-radius: 10px;">
+                <h3 style="color: #0066cc; text-align: center;">🗃️ SQL</h3>
+                <h4 style="text-align: center;">The Data Retriever</h4>
+                
+                <h4>✅ Use SQL when:</h4>
+                <ul class="bullet-points">
+                    <li>Large datasets (millions of rows)</li>
+                    <li>Need to combine multiple tables</li>
+                    <li>Regular reporting requirements</li>
+                    <li>Data cleaning and preparation</li>
+                    <li>Database queries and filters</li>
+                </ul>
+
+                <h4>❌ SQL can't do:</h4>
+                <ul style="color: #666;">
+                    <li>Advanced statistical modeling</li>
+                    <li>Complex visualizations</li>
+                    <li>Predictive analytics</li>
+                    <li>Machine learning</li>
+                </ul>
+            </div>
+
+            <div style="background: #f0f8e6; border: 3px solid #669900; padding: 20px; border-radius: 10px;">
+                <h3 style="color: #669900; text-align: center;">🔬 R</h3>
+                <h4 style="text-align: center;">The Data Scientist</h4>
+                
+                <h4>✅ Use R when:</h4>
+                <ul class="bullet-points">
+                    <li>Statistical analysis needed</li>
+                    <li>Predictive modeling</li>
+                    <li>Advanced visualizations</li>
+                    <li>Research and experimentation</li>
+                    <li>Complex mathematical calculations</li>
+                </ul>
+
+                <h4>❌ R is overkill for:</h4>
+                <ul style="color: #666;">
+                    <li>Simple data lookups</li>
+                    <li>Basic arithmetic</li>
+                    <li>Quick ad-hoc reports</li>
+                    <li>Non-technical presentations</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="highlight-box">
+            <h3>🎯 NSITF Decision Guide</h3>
+            <div class="two-column">
+                <div>
+                    <h4>For Monthly Reports:</h4>
+                    <p><strong>SQL</strong> to extract data → <strong>Excel</strong> for simple charts and presentation</p>
+                </div>
+                <div>
+                    <h4>For Annual Strategy:</h4>
+                    <p><strong>SQL</strong> to extract data → <strong>R</strong> for analysis → <strong>Excel/PowerPoint</strong> for presentation</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Slide 10: Benefits for NSITF -->
+<div class="slide">
+    <div class="slide-number">10/15</div>
+    <div class="slide-header">
+        <h1>Benefits for NSITF</h1>
+    </div>
+    <div class="content">
+        <h2>Why Invest in SQL and R Skills</h2>
+
+        <div class="two-column">
+            <div>
+                <div class="highlight-box">
+                    <h3>⚡ Efficiency Gains</h3>
+                    <ul class="bullet-points">
+                        <li><strong>Time Savings:</strong> Reports in minutes, not days</li>
+                        <li><strong>Automation:</strong> Set up once, run repeatedly</li>
+                        <li><strong>Accuracy:</strong> Eliminate manual calculation errors</li>
+                        <li><strong>Consistency:</strong> Same process every time</li>
+                    </ul>
+                </div>
+
+                <div class="highlight-box">
+                    <h3>📊 Better Decision Making</h3>
+                    <ul class="bullet-points">
+                        <li><strong>Faster Insights:</strong> Quick answers to urgent questions</li>
+                        <li><strong>Data-Driven:</strong> Decisions based on facts, not guesses</li>
+                        <li><strong>Predictive:</strong> Anticipate future challenges</li>
+                        <li><strong>Comprehensive:</strong> Use all available data</li>
+                    </ul>
+                </div>
+            </div>
+            <div>
+                <div class="highlight-box">
+                    <h3>💰 Cost Benefits</h3>
+                    <ul class="bullet-points">
+                        <li><strong>Staff Productivity:</strong> Do more with same resources</li>
+                        <li><strong>Better Planning:</strong> Avoid costly surprises</li>
+                        <li><strong>Risk Management:</strong> Identify problems early</li>
+                        <li><strong>Competitive Advantage:</strong> Modern, efficient operations</li>
+                    </ul>
+                </div>
+
+                <div class="highlight-box">
+                    <h3>🎯 Service Improvement</h3>
+                    <ul class="bullet-points">
+                        <li><strong>Faster Processing:</strong> Quicker claim settlements</li>
+                        <li><strong>Better Targeting:</strong> Focus on high-risk areas</li>
+                        <li><strong>Proactive Service:</strong> Identify member needs early</li>
+                        <li><strong>Quality Monitoring:</strong> Track and improve performance</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="warning-box">
+            <h3>📈 Real Impact Example</h3>
+            <p><strong>Before:</strong> Monthly compliance report took 5 staff members 3 days to complete manually</p>
+            <p><strong>After:</strong> Same report generated automatically in 30 minutes using SQL, freeing staff for higher-value work</p>
+            <p><strong>Result:</strong> 15 person-days saved per month = 180 days per year = ₦50M+ value in productivity gains</p>
+        </div>
+    </div>
+</div>
+
+<!-- Slide 11: Getting Started -->
+<div class="slide">
+    <div class="slide-number">11/15</div>
+    <div class="slide-header">
+        <h1>Getting Started: Your Learning Journey</h1>
+    </div>
+    <div class="content">
+        <h2>Building Skills Step by Step</h2>
+
+        <div class="highlight-box">
+            <h3>🎯 Phase 1: Understanding (Months 1-2)</h3>
+            <div class="two-column">
+                <div>
+                    <h4>For Everyone:</h4>
+                    <ul class="bullet-points">
+                        <li>Learn basic concepts (this session!)</li>
+                        <li>Understand when to use each tool</li>
+                        <li>See demonstrations of capabilities</li>
+                        <li>Practice asking the right questions</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>For Technical Staff:</h4>
+                    <ul class="bullet-points">
+                        <li>Complete online SQL tutorials</li>
+                        <li>Start with simple database queries</li>
+                        <li>Learn basic R operations</li>
+                        <li>Practice with sample NSITF data</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="highlight-box">
+            <h3>🚀 Phase 2: Application (Months 3-6)</h3>
+            <div class="two-column">
+                <div>
+                    <h4>Project-Based Learning:</h4>
+                    <ul class="bullet-points">
+                        <li>Start with one regular report</li>
+                        <li>Convert manual process to automated</li>
+                        <li>Measure time and accuracy improvements</li>
+                        <li>Gradually expand to more complex analysis</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Team Development:</h4>
+                    <ul class="bullet-points">
+                        <li>Pair technical and business staff</li>
+                        <li>Regular knowledge sharing sessions</li>
+                        <li>Build internal expertise</li>
+                        <li>Document best practices</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="highlight-box">
+            <h3>⚡ Phase 3: Advanced Applications (Months 6+)</h3>
+            <div class="two-column">
+                <div>
+                    <h4>Advanced Analytics:</h4>
+                    <ul class="bullet-points">
+                        <li>Predictive modeling for claims</li>
+                        <li>Risk assessment algorithms</li>
+                        <li>Automated fraud detection</li>
+                        <li>Real-time dashboards</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Organization Impact:</h4>
+                    <ul class="bullet-points">
+                        <li>Data-driven culture</li>
+                        <li>Faster, better decisions</li>
+                        <li>Competitive advantage</li>
+                        <li>Improved member service</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Slide 12: Learning Resources -->
+<div class="slide">
+    <div class="slide-number">12/15</div>
+    <div class="slide-header">
+        <h1>Learning Resources</h1>
+    </div>
+    <div class="content">
+        <h2>Where to Learn More</h2>
+
+        <div class="two-column">
+            <div>
+                <h3>🆓 Free Resources</h3>
+                <div class="highlight-box">
+                    <h4>SQL Learning:</h4>
+                    <ul class="bullet-points">
+                        <li><strong>W3Schools SQL Tutorial:</strong> Basic concepts</li>
+                        <li><strong>SQLBolt:</strong> Interactive lessons</li>
+                        <li><strong>Khan Academy:</strong> Video tutorials</li>
+                        <li><strong>YouTube channels:</strong> Practical examples</li>
+                    </ul>
+                </div>
+
+                <div class="highlight-box">
+                    <h4>R Learning:</h4>
+                    <ul class="bullet-points">
+                        <li><strong>R for Data Science (free online book)</strong></li>
+                        <li><strong>Coursera R Programming:</strong> University courses</li>
+                        <li><strong>RStudio tutorials:</strong> Official resources</li>
+                        <li><strong>DataCamp:</strong> Interactive learning</li>
+                    </ul>
+                </div>
+            </div>
+            <div>
+                <h3>🏢 NSITF Support</h3>
+                <div class="highlight-box">
+                    <h4>Internal Resources:</h4>
+                    <ul class="bullet-points">
+                        <li>IT Department setup support</li>
+                        <li>Database access and permissions</li>
+                        <li>NSITF-specific data documentation</li>
+                        <li>Internal training programs</li>
+                    </ul>
+                </div>
+
+                <div class="highlight-box">
+                    <h4>External Training:</h4>
+                    <ul class="bullet-points">
+                        <li>Professional development courses</li>
+                        <li>Vendor training sessions</li>
+                        <li>Industry conferences and workshops</li>
+                        <li>Consulting support for complex projects</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="warning-box">
+            <h3>📝 Learning Tips</h3>
+            <ul class="bullet-points">
+                <li><strong>Start small:</strong> Begin with simple queries and basic analysis</li>
+                <li><strong>Practice regularly:</strong> Use real NSITF data when possible</li>
+                <li><strong>Learn together:</strong> Form study groups with colleagues</li>
+                <li><strong>Focus on business value:</strong> Always connect technical skills to NSITF goals</li>
+                <li><strong>Don't try to learn everything:</strong> Master basics first, then expand</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<!-- Slide 13: Implementation Strategy -->
+<div class="slide">
+    <div class="slide-number">13/15</div>
+    <div class="slide-header">
+        <h1>Implementation Strategy for NSITF</h1>
+    </div>
+    <div class="content">
+        <h2>Making It Happen</h2>
+
+        <div class="highlight-box">
+            <h3>🎯 Step 1: Assess Current State</h3>
+            <div class="two-column">
+                <div>
+                    <h4>Technical Assessment:</h4>
+                    <ul class="bullet-points">
+                        <li>Database systems and access</li>
+                        <li>Available software and licenses</li>
+                        <li>IT infrastructure capacity</li>
+                        <li>Data quality and documentation</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Skills Assessment:</h4>
+                    <ul class="bullet-points">
+                        <li>Current technical capabilities</li>
+                        <li>Staff interest and availability</li>
+                        <li>Training needs and gaps</li>
+                        <li>Change management requirements</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="highlight-box">
+            <h3>🚀 Step 2: Start with Quick Wins</h3>
+            <div class="three-column">
+                <div style="background: #f0f8ff; padding: 15px; border-radius: 10px;">
+                    <h4>Month 1:</h4>
+                    <ul class="bullet-points">
+                        <li>Identify one manual report</li>
+                        <li>Train 2-3 staff on basic SQL</li>
+                        <li>Set up development environment</li>
+                    </ul>
+                </div>
+                <div style="background: #f0f8ff; padding: 15px; border-radius: 10px;">
+                    <h4>Month 2-3:</h4>
+                    <ul class="bullet-points">
+                        <li>Automate the selected report</li>
+                        <li>Measure time and accuracy gains</li>
+                        <li>Share success with management</li>
+                    </ul>
+                </div>
+                <div style="background: #f0f8ff; padding: 15px; border-radius: 10px;">
+                    <h4>Month 4-6:</h4>
+                    <ul class="bullet-points">
+                        <li>Expand to 3-5 more reports</li>
+                        <li>Begin R training for analysis</li>
+                        <li>Develop internal expertise</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="two-column">
+            <div>
+                <div class="highlight-box">
+                    <h3>⚠️ Potential Challenges</h3>
+                    <ul class="bullet-points">
+                        <li><strong>Learning curve:</strong> New skills take time</li>
+                        <li><strong>Resistance to change:</strong> Some prefer manual methods</li>
+                        <li><strong>Technical issues:</strong> Database access, software setup</li>
+                        <li><strong>Time investment:</strong> Initial setup requires effort</li>
+                    </ul>
+                </div>
+            </div>
+            <div>
+                <div class="highlight-box">
+                    <h3>✅ Success Factors</h3>
+                    <ul class="bullet-points">
+                        <li><strong>Management support:</strong> Clear commitment to change</li>
+                        <li><strong>Start small:</strong> Build confidence with early wins</li>
+                        <li><strong>Focus on value:</strong> Connect to business outcomes</li>
+                        <li><strong>Celebrate success:</strong> Recognize achievements</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Slide 14: Next Steps -->
+<div class="slide">
+    <div class="slide-number">14/15</div>
+    <div class="slide-header">
+        <h1>Your Next Steps</h1>
+    </div>
+    <div class="content">
+        <h2>Taking Action</h2>
+
+        <div class="highlight-box">
+            <h3>🎯 This Week</h3>
+            <div class="two-column">
+                <div>
+                    <h4>For Everyone:</h4>
+                    <ul class="bullet-points">
+                        <li>Think about one report that takes too long manually</li>
+                        <li>Identify what questions you wish you could answer quickly</li>
+                        <li>Discuss with colleagues how these tools could help</li>
+                        <li>Talk to IT about database access and current capabilities</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>For Technical Staff:</h4>
+                    <ul class="bullet-points">
+                        <li>Sign up for a free SQL tutorial</li>
+                        <li>Explore NSITF database structure</li>
+                        <li>Try one simple query</li>
+                        <li>Research R installation and setup</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="highlight-box">
+            <h3>📅 This Month</h3>
+            <ul class="bullet-points">
+                <li><strong>Form a working group:</strong> Include business and technical staff</li>
+                <li><strong>Prioritize use cases:</strong> Which reports would benefit most from automation?</li>
+                <li><strong>Set up pilot project:</strong> Start with one simple but important report</li>
+                <li><strong>Create learning plan:</strong> Who will learn what, and when?</li>
+                <li><strong>Measure baseline:</strong> How long do current processes take?</li>
+            </ul>
+        </div>
+
+        <div class="highlight-box">
+            <h3>🚀 This Quarter</h3>
+            <ul class="bullet-points">
+                <li><strong>Complete pilot project:</strong> Demonstrate success with first automated report</li>
+                <li><strong>Expand gradually:</strong> Add 2-3 more automated processes</li>
+                <li><strong>Build expertise:</strong> Train core team in SQL and R basics</li>
+                <li><strong>Document processes:</strong> Create guides for future use</li>
+                <li><strong>Plan next phase:</strong> Identify advanced analytics opportunities</li>
+            </ul>
+        </div>
+
+        <div class="warning-box">
+            <strong>Remember:</strong> The goal isn't to become programmers overnight. Start by understanding what's possible, then build skills gradually based on NSITF's specific needs.
+        </div>
+    </div>
+</div>
+
+<!-- Slide 15: Conclusion -->
+<div class="slide">
+    <div class="slide-number">15/15</div>
+    <div class="slide-header">
+        <h1>Thank You & Questions</h1>
+    </div>
+    <div class="content">
+        <div class="icon">🎓</div>
+        <h2>Key Takeaways</h2>
+        
+        <div class="large-text">SQL and R are powerful tools that can transform how NSITF works with data</div>
+
+        <div class="two-column">
+            <div>
+                <h3>💡 Remember</h3>
+                <ul class="bullet-points">
+                    <li><strong>SQL</strong> gets data efficiently from databases</li>
+                    <li><strong>R</strong> analyzes data to find insights</li>
+                    <li>Together, they enable faster, better decisions</li>
+                    <li>Start small and build skills gradually</li>
+                    <li>Focus on business value, not just technology</li>
+                </ul>
+            </div>
+            <div>
+                <h3>🎯 Your Role</h3>
+                <ul class="bullet-points">
+                    <li>Understand what these tools can do</li>
+                    <li>Identify opportunities for automation</li>
+                    <li>Support colleagues learning new skills</li>
+                    <li>Champion data-driven decision making</li>
+                    <li>Help NSITF become more efficient and effective</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="navigation">
+    <button class="nav-btn" onclick="previousSlide()" id="prevBtn">← Previous</button>
+    <span class="slide-counter">
+        <span id="currentSlide">1</span> / <span id="totalSlides">15</span>
+    </span>
+    <button class="nav-btn" onclick="nextSlide()" id="nextBtn">Next →</button>
+</div>
+
+<script>
+let currentSlideIndex = 0;
+const slides = document.querySelectorAll('.slide');
+const totalSlides = slides.length;
+
+document.getElementById('totalSlides').textContent = totalSlides;
+
+function showSlide(index) {
+    slides.forEach(slide => slide.classList.remove('active'));
+    slides[index].classList.add('active');
+    
+    document.getElementById('currentSlide').textContent = index + 1;
+    document.getElementById('prevBtn').disabled = index === 0;
+    document.getElementById('nextBtn').disabled = index === totalSlides - 1;
+}
+
+function nextSlide() {
+    if (currentSlideIndex < totalSlides - 1) {
+        currentSlideIndex++;
+        showSlide(currentSlideIndex);
+    }
+}
+
+function previousSlide() {
+    if (currentSlideIndex > 0) {
+        currentSlideIndex--;
+        showSlide(currentSlideIndex);
+    }
+}
+
+// Keyboard navigation
+document.addEventListener('keydown', function(event) {
+    if (event.key === 'ArrowRight' || event.key === ' ') {
+        nextSlide();
+    } else if (event.key === 'ArrowLeft') {
+        previousSlide();
+    }
+});
+
+// Initialize
+showSlide(0);
+</script>
+
+</body>
+</html>

@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NSITF Actuarial Workshop - Dashboard</title>
+	<link rel="icon" href="./NSITF.png" type="image/png">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+            line-height: 1.4;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #003366 0%, #004488 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+		.logo-container {
+			margin: 0 auto 15px;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+		}
+
+		.logo {
+			width: 90px;
+			height: 90px;
+			object-fit: contain;
+			border-radius: 50%;
+			background: rgba(255,255,255,0.1);
+			padding: 5px;
+		}
+
+        .workshop-title {
+            font-size: 2.2em;
+            font-weight: bold;
+            margin-bottom: 8px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .organization {
+            font-size: 1.5em;
+            margin-bottom: 15px;
+            opacity: 0.9;
+        }
+
+        .workshop-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .info-card {
+            background: rgba(255,255,255,0.1);
+            padding: 12px;
+            border-radius: 8px;
+            backdrop-filter: blur(10px);
+        }
+
+        .info-card h3 {
+            color: #FF6600;
+            margin-bottom: 5px;
+            font-size: 0.9em;
+        }
+
+        .info-card p {
+            font-size: 0.9em;
+        }
+
+        .day-section {
+            margin-bottom: 30px;
+        }
+
+        .day-header {
+            background: linear-gradient(135deg, #009933 0%, #00aa44 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 15px 15px 0 0;
+            text-align: center;
+            margin-bottom: 0;
+        }
+
+        .day-title {
+            font-size: 2em;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .day-subtitle {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        .sessions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 20px;
+            padding: 20px;
+            background: white;
+            border-radius: 0 0 15px 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .session-card {
+            background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border-left: 5px solid #009933;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            min-height: 180px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .session-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+            border-left-color: #FF6600;
+            background: linear-gradient(135deg, #f0f8ff 0%, #e6f3ff 100%);
+        }
+
+        .session-card.break {
+            background: linear-gradient(135deg, #fff9e6 0%, #fffbf0 100%);
+            border-left-color: #FFD700;
+            cursor: default;
+            text-align: center;
+            justify-content: center;
+            min-height: 120px;
+        }
+
+        .session-card.break:hover {
+            transform: none;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border-left-color: #FFD700;
+            background: linear-gradient(135deg, #fff9e6 0%, #fffbf0 100%);
+        }
+
+        .session-time {
+            background: #003366;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            display: inline-block;
+            margin-bottom: 15px;
+            font-size: 0.9em;
+            align-self: flex-start;
+        }
+
+        .session-title {
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #003366;
+            margin-bottom: 10px;
+            flex-grow: 1;
+            line-height: 1.3;
+        }
+
+        .session-description {
+            color: #666;
+            margin-bottom: 15px;
+            font-style: italic;
+            font-size: 0.95em;
+        }
+
+        .session-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: auto;
+            padding-top: 15px;
+            border-top: 1px solid #e9ecef;
+        }
+
+        .facilitator {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .facilitator-icon {
+            width: 35px;
+            height: 35px;
+            background: #009933;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 0.8em;
+        }
+
+        .facilitator-info {
+            flex: 1;
+        }
+
+        .facilitator-name {
+            font-weight: bold;
+            color: #003366;
+            font-size: 0.9em;
+        }
+
+        .facilitator-title {
+            font-size: 0.8em;
+            color: #666;
+        }
+
+        .download-btn {
+            background: linear-gradient(135deg, #009933 0%, #00aa44 100%);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            text-decoration: none;
+        }
+
+        .download-btn:hover {
+            background: linear-gradient(135deg, #FF6600 0%, #ff7722 100%);
+            transform: scale(1.05);
+        }
+
+        .download-btn:active {
+            transform: scale(0.95);
+        }
+
+        .break-icon {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            color: #FFD700;
+        }
+
+        .break-title {
+            font-weight: bold;
+            font-size: 1.1em;
+            color: #8B7355;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .sessions-grid {
+                grid-template-columns: 1fr;
+                gap: 15px;
+                padding: 15px;
+            }
+            
+            .session-card {
+                min-height: 160px;
+                padding: 15px;
+            }
+            
+            .workshop-title {
+                font-size: 1.8em;
+            }
+            
+            .container {
+                padding: 10px;
+            }
+            
+            .session-footer {
+                flex-direction: column;
+                gap: 10px;
+                align-items: flex-start;
+            }
+            
+            .download-btn {
+                align-self: flex-end;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .sessions-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .session-title {
+                font-size: 1.1em;
+            }
+        }
+
+        /* Ripple effect */
+        .ripple {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(0, 153, 51, 0.3);
+            transform: scale(0);
+            animation: ripple-animation 0.6s linear;
+            pointer-events: none;
+        }
+
+        @keyframes ripple-animation {
+            to {
+                transform: scale(4);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header Section -->
+        <div class="header">
+			<div class="logo-container">
+				<img src="NSITF.png" alt="NSITF Logo" class="logo">
+			</div>
+            <h1 class="workshop-title">ACTUARIAL VALUATIONS, STATISTICS, AND RESEARCH</h1>
+            <p class="organization">Nigeria Social Insurance Trust Fund (NSITF)</p>
+            
+            <div class="workshop-info">
+                <div class="info-card">
+                    <h3>📅 Duration</h3>
+                    <p>2-Day Workshop</p>
+                </div>
+                <div class="info-card">
+                    <h3>🎯 Audience</h3>
+                    <p>NSITF Staff</p>
+                </div>
+                <div class="info-card">
+                    <h3>📍 Format</h3>
+                    <p>Interactive Training</p>
+                </div>
+                <div class="info-card">
+                    <h3>🏆 Outcome</h3>
+                    <p>Enhanced Skills</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Day 1 -->
+        <div class="day-section">
+            <div class="day-header">
+                <h2 class="day-title">DAY 1</h2>
+                <p class="day-subtitle">Foundation & Methodologies</p>
+            </div>
+            <div class="sessions-grid">
+                <div class="session-card" onclick="openSession('#')">
+                    <div class="session-time">9:00 - 11:00 AM</div>
+                    <div class="session-title">Registration and Climate Setting</div>
+                    <div class="session-description">Welcome, introductions, and workshop overview</div>
+                    <div class="session-footer">
+                        <div class="facilitator">
+                            <div class="facilitator-info">
+                                <div class="facilitator-name">Workshop Organizers</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="session-card break">
+                    <div class="break-icon">☕</div>
+                    <div class="break-title">TEA/COFFEE BREAK</div>
+                    <div style="font-size: 0.9em; margin-top: 5px; color: #8B7355;">11:00 - 11:30 AM</div>
+                </div>
+
+                <div class="session-card" onclick="openSession('#')">
+                    <div class="session-time">11:30 AM - 1:30 PM</div>
+                    <div class="session-title">Introduction to Actuarial Valuation Methodologies</div>
+                    <div class="session-description">Core concepts and frameworks for actuarial valuations</div>
+                    <div class="session-footer">
+                        <div class="facilitator">
+                            <div class="facilitator-info">
+                                <div class="facilitator-name">Dr. Abdulrahim Yusuf Otori</div>
+                            </div>
+                        </div>
+                        <a href="#" class="download-btn">
+                            📄 Materials
+                        </a>
+                    </div>
+                </div>
+
+                <div class="session-card break">
+                    <div class="break-icon">🍽️</div>
+                    <div class="break-title">LUNCH BREAK</div>
+                    <div style="font-size: 0.9em; margin-top: 5px; color: #8B7355;">1:30 - 2:30 PM</div>
+                </div>
+
+                <div class="session-card" onclick="openSession('#')">
+                    <div class="session-time">2:30 - 4:00 PM</div>
+                    <div class="session-title">Basics of Social Security Fund Sustainability Analysis</div>
+                    <div class="session-description">Analyzing long-term fund viability and sustainability metrics</div>
+                    <div class="session-footer">
+                        <div class="facilitator">
+                            <div class="facilitator-info">
+                                <div class="facilitator-name">Dr. Abdulrahim Yusuf Otori</div>
+                            </div>
+                        </div>
+                        <a href="#" class="download-btn">
+                            📄 Materials
+                        </a>
+                    </div>
+                </div>
+
+                <div class="session-card" onclick="openSession('SecurityFrameworks.html')">
+                    <div class="session-time">4:00 - 5:00 PM</div>
+                    <div class="session-title">Framework for Social Security</div>
+                    <div class="session-description">Comprehensive overview of social security frameworks and best practices</div>
+                    <div class="session-footer">
+                        <div class="facilitator">
+                            <div class="facilitator-info">
+                                <div class="facilitator-name">Dr. Halima Sani Sambo</div>
+                            </div>
+                        </div>
+                        <a href="SecurityFrameworks.html" class="download-btn" target="_blank">
+                            📄 Materials
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Day 2 -->
+        <div class="day-section">
+            <div class="day-header">
+                <h2 class="day-title">DAY 2</h2>
+                <p class="day-subtitle">Data Management & Analytics</p>
+            </div>
+            <div class="sessions-grid">
+                <div class="session-card" onclick="openSession('1_DataCollection.html')">
+                    <div class="session-time">9:00 - 11:00 AM</div>
+                    <div class="session-title">Data Collection, Cleaning, and Basic Analysis for Actuarial Work</div>
+                    <div class="session-description">Understanding data quality, collection methods, and basic analytical techniques</div>
+                    <div class="session-footer">
+                        <div class="facilitator">
+                            <div class="facilitator-info">
+                                <div class="facilitator-name">Dr. Halima Sani Sambo</div>
+                            </div>
+                        </div>
+                        <a href="1_DataCollection.html" class="download-btn" target="_blank">
+                            📊 Access Session
+                        </a>
+                    </div>
+                </div>
+
+                <div class="session-card break">
+                    <div class="break-icon">☕</div>
+                    <div class="break-title">TEA/COFFEE BREAK</div>
+                    <div style="font-size: 0.9em; margin-top: 5px; color: #8B7355;">11:00 - 11:30 AM</div>
+                </div>
+
+                <div class="session-card" onclick="openSession('2_DataVisualization.html')">
+                    <div class="session-time">11:30 AM - 1:30 PM</div>
+                    <div class="session-title">Actuarial Data Visualization using Excel and Power-BI</div>
+                    <div class="session-description">Creating effective charts, dashboards, and visual reports for actuarial insights</div>
+                    <div class="session-footer">
+                        <div class="facilitator">
+                            <div class="facilitator-info">
+                                <div class="facilitator-name">Engr. Salisu Zubairu Gaya</div>
+                            </div>
+                        </div>
+                        <a href="2_DataVisualization.html" class="download-btn" target="_blank">
+                            📈 Access Session
+                        </a>
+                    </div>
+                </div>
+
+                <div class="session-card break">
+                    <div class="break-icon">🍽️</div>
+                    <div class="break-title">LUNCH BREAK</div>
+                    <div style="font-size: 0.9em; margin-top: 5px; color: #8B7355;">1:30 - 2:30 PM</div>
+                </div>
+
+                <div class="session-card" onclick="openSession('3_SQLandR.html')">
+                    <div class="session-time">2:30 - 4:00 PM</div>
+                    <div class="session-title">Introduction to SQL and R for Actuarial Data Management</div>
+                    <div class="session-description">Understanding modern data tools for efficient actuarial analysis</div>
+                    <div class="session-footer">
+                        <div class="facilitator">
+                            <div class="facilitator-info">
+                                <div class="facilitator-name">Engr. Salisu Zubairu Gaya</div>
+                            </div>
+                        </div>
+                        <a href="3_SQLandR.html" class="download-btn" target="_blank">
+                            💻 Access Session
+                        </a>
+                    </div>
+                </div>
+
+                <div class="session-card" onclick="openSession('4_DataGovernance.html')">
+                    <div class="session-time">4:00 - 5:00 PM</div>
+                    <div class="session-title">Introduction to Data Governance and Security in Actuarial Research</div>
+                    <div class="session-description">Best practices for data protection, compliance, and security management</div>
+                    <div class="session-footer">
+                        <div class="facilitator">
+                            <div class="facilitator-info">
+                                <div class="facilitator-name">Dr. Halima Sani Sambo</div>
+                            </div>
+                        </div>
+                        <a href="4_DataGovernance.html" class="download-btn" target="_blank">
+                            🔒 Access Session
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function openSession(sessionFile) {
+            if (sessionFile === '#') {
+                // For Day 1 sessions without materials yet
+                alert('Session materials will be available soon. Please check back later.');
+                return;
+            }
+            
+            // Add click effect
+            const card = event.target.closest('.session-card');
+            if (!card.classList.contains('break')) {
+                card.style.transform = 'scale(0.98)';
+                
+                // Create ripple effect
+                const ripple = document.createElement('div');
+                const rect = card.getBoundingClientRect();
+                const size = Math.max(rect.width, rect.height);
+                
+                ripple.style.width = ripple.style.height = size + 'px';
+                ripple.className = 'ripple';
+                ripple.style.left = (event.clientX - rect.left - size / 2) + 'px';
+                ripple.style.top = (event.clientY - rect.top - size / 2) + 'px';
+                
+                card.appendChild(ripple);
+                
+                setTimeout(() => {
+                    card.style.transform = '';
+                    ripple.remove();
+                    if (sessionFile !== '#') {
+                        window.open(sessionFile, '_blank');
+                    }
+                }, 200);
+            }
+        }
+
+        // Prevent button clicks from triggering card clicks
+        document.addEventListener('DOMContentLoaded', function() {
+            const downloadBtns = document.querySelectorAll('.download-btn');
+            downloadBtns.forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                });
+            });
+        });
+    </script>
+</body>
+</html>
